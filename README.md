@@ -27,8 +27,8 @@ Tudo o que você vai querer mudar fica na pasta `src/content/`:
 Em `site.ts`, troque `whatsappNumber: null` pelo número só com dígitos, com país e DDD. Ex.: `'5548999999999'`.
 O botão aparece sozinho no header e no contato.
 
-### Ativar o formulário
-Crie um formulário gratuito no [Formspree](https://formspree.io), copie o endereço (ex.: `https://formspree.io/f/abcdwxyz`) e cole em `formEndpoint` no `site.ts`.
+### Formulário de contato
+Não envia para servidor: abre o WhatsApp do número configurado com a mensagem montada.
 
 ### Trocar uma imagem
 1. Coloque o arquivo em `public/images/...` (ex.: `public/images/projects/pousada-home.webp`).
