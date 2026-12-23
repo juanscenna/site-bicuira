@@ -31,14 +31,15 @@ const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g
 
 function page({ title, description, path, image }) {
   const url = site.url + path
-  return template
-    .replace(/<title>.*?<\/title>/, `<title>${esc(title)}</title>`)
-    .replace(/(<meta name="description" content=")[^"]*/, `$1${esc(description)}`)
-    .replace(/(<meta property="og:title" content=")[^"]*/, `$1${esc(title)}`)
-    .replace(/(<meta property="og:description" content=")[^"]*/, `$1${esc(description)}`)
-    .replace(/(<meta property="og:url" content=")[^"]*/, `$1${url}`)
-    .replace(/(<meta property="og:image" content=")[^"]*/, `$1${site.url}/og/${image}.png`)
-    .replace(/(<link rel="canonical" href=")[^"]*/, `$1${url}`)
+  // função de substituição: um "$" no texto (ex.: "R$ 100") não vira padrão especial do replace
+  const set = (html, pattern, value) => html.replace(pattern, (_, before) => before + esc(value))
+  let html = template.replace(/<title>.*?<\/title>/, () => `<title>${esc(title)}</title>`)
+  html = set(html, /(<meta name="description" content=")[^"]*/, description)
+  html = set(html, /(<meta property="og:title" content=")[^"]*/, title)
+  html = set(html, /(<meta property="og:description" content=")[^"]*/, description)
+  html = set(html, /(<meta property="og:url" content=")[^"]*/, url)
+  html = set(html, /(<meta property="og:image" content=")[^"]*/, `${site.url}/og/${image}.png`)
+  return set(html, /(<link rel="canonical" href=")[^"]*/, url)
 }
 
 writeFileSync('dist/index.html', page({ ...homeSeo, path: '/', image: 'home' }))

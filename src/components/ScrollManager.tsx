@@ -12,7 +12,13 @@ export default function ScrollManager() {
       window.scrollTo({ top: 0, left: 0, behavior: 'instant' })
       return
     }
-    const id = decodeURIComponent(hash.slice(1))
+    // âncora malformada (ex.: /#%) não pode derrubar a página
+    let id = hash.slice(1)
+    try {
+      id = decodeURIComponent(id)
+    } catch {
+      // usa o valor como veio
+    }
     // pequena espera para a página nova terminar de montar
     const timer = window.setTimeout(() => {
       document.getElementById(id)?.scrollIntoView()
